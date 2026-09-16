@@ -66,7 +66,6 @@ public class UsefulSlimeNeoForge {
         }
         else if (tab.equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) {
             event.accept(ModItems.SLIPPERY_SLIME_BLOCK_ITEM.get());
-            event.accept(ModItems.BOUNCY_SLIME_BLOCK_ITEM.get());
             event.accept(ModItems.BOUNCE_PAD.get());
         }
         else if (tab.equals(CreativeModeTabs.COMBAT)) {

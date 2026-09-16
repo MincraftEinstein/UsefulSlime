@@ -40,12 +40,16 @@ public class UsefulSlime {
         addTBPAlias("skyslime_bounce_pad");
         addTBPAlias("enderslime_bounce_pad");
         addTBPAlias("ichor_bounce_pad");
+        addAlias(loc("bouncy_slime_block"), ResourceLocation.withDefaultNamespace("slime_block"));
     }
 
     private static void addTBPAlias(String oldName) {
-        ResourceLocation oldId = tbpLoc(oldName);
-        ((RegistryAliases) BuiltInRegistries.ITEM).addAlias(oldId, BOUNCE_PAD_ID);
-        ((RegistryAliases) BuiltInRegistries.BLOCK).addAlias(oldId, BOUNCE_PAD_ID);
+        addAlias(tbpLoc(oldName), BOUNCE_PAD_ID);
+    }
+
+    private static void addAlias(ResourceLocation oldId, ResourceLocation newId) {
+        ((RegistryAliases) BuiltInRegistries.ITEM).addAlias(oldId, newId);
+        ((RegistryAliases) BuiltInRegistries.BLOCK).addAlias(oldId, newId);
     }
 
     public static void onFall(LivingFallData data) {
