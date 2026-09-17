@@ -1,5 +1,6 @@
 package einstein.usefulslime.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import einstein.usefulslime.init.ModBlocks;
 import einstein.usefulslime.util.ClimbingEntity;
 import net.minecraft.core.BlockPos;
@@ -15,7 +16,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin implements ClimbingEntity {
@@ -46,14 +46,13 @@ public abstract class EntityMixin implements ClimbingEntity {
         usefulSlime$verticalCollisionAbove = verticalCollision && vec3.y > 0;
     }
 
-    @Inject(method = "getBlockPosBelowThatAffectsMyMovement", at = @At("RETURN"), cancellable = true)
-    private void getBlockPosBelowThatAffectsMyMovement(CallbackInfoReturnable<BlockPos> cir) {
-        BlockPos pos = cir.getReturnValue();
-        BlockState state = level().getBlockState(pos);
-        if (state.is(ModBlocks.SLIPPERY_SLIME_BLOCK.get())) {
-            BlockPos newPos = new BlockPos.MutableBlockPos(position().x, getBoundingBox().minY - 0.5000001, position().z);
-            cir.setReturnValue(newPos);
+    @ModifyReturnValue(method = "getBlockPosBelowThatAffectsMyMovement", at = @At("RETURN"))
+    private BlockPos getBlockPosBelowThatAffectsMyMovement(BlockPos pos) {
+        BlockPos newPos = BlockPos.containing(position().x, getBoundingBox().minY - 0.5000001, position().z);
+        if (level().getBlockState(newPos).is(ModBlocks.SLIPPERY_SLIME_BLOCK.get())) {
+            return newPos;
         }
+        return pos;
     }
 
     @Override
