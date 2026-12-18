@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -49,7 +50,7 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
 
     public BouncePadBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(DIRECTION, 0).setValue(WATERLOGGED, false).setValue(FACING, Direction.DOWN));
+        registerDefaultState(stateDefinition.any().setValue(DIRECTION, 0).setValue(WATERLOGGED, false).setValue(FACING, Direction.SOUTH));
     }
 
     @Override
@@ -65,11 +66,32 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction direction = context.getClickedFace().getOpposite();
-        BlockState newState = defaultBlockState().setValue(FACING, direction);
-        float r = direction.getAxis().isVertical() ? context.getRotation() : (context.getPlayer() != null ? context.getPlayer().getXRot() : 0);
-        newState = newState.setValue(DIRECTION, Mth.floor(((180 + r) * 8 / 360) + 0.5F) & 7);
-        return newState;
+        int i;
+        Direction direction = context.getClickedFace();
+        if (direction.getAxis().isHorizontal()) {
+            Vec3 location = context.getClickLocation();
+            BlockPos pos = context.getClickedPos();
+            Vec3 relativePos = rotate(location.subtract(pos.getX(), pos.getY(), pos.getZ()), context.getClickedFace().get2DDataValue());
+            double angle = (Mth.atan2(relativePos.y - 0.5, relativePos.x - 0.5) * Mth.RAD_TO_DEG) / 45;
+            i = (int) (angle < 0 ? angle + 8 : angle);
+        }
+        else {
+            i = Mth.floor(((180 + context.getRotation()) * 8 / 360) + 0.5F) & 7;
+        }
+
+        return defaultBlockState().setValue(FACING, direction).setValue(DIRECTION, i);
+    }
+
+    private static Vec3 rotate(Vec3 vec3, int times) {
+        times = times % 4;
+        if (times == 0) {
+            return vec3;
+        }
+
+        for (int i = 0; i < times; ++i) {
+            vec3 = new Vec3(vec3.z, vec3.y, 1 - vec3.x);
+        }
+        return vec3;
     }
 
     @Override
