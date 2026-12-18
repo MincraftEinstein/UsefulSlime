@@ -28,6 +28,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
+
 import static net.minecraft.world.phys.shapes.Shapes.or;
 
 public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
@@ -35,9 +37,10 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final IntegerProperty DIRECTION = IntegerProperty.create("direction", 0, 7);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    protected static final VoxelShape BOTTOM = box(0, 0, 0, 16, 8, 16);
-    protected static final VoxelShape TOP = box(2, 8, 2, 14, 10, 14);
-    protected static final VoxelShape[] SHAPES = new VoxelShape[] {
+
+    public static final VoxelShape BOTTOM = box(0, 0, 0, 16, 8, 16);
+    public static final VoxelShape TOP = box(2, 8, 2, 14, 10, 14);
+    public static final VoxelShape[] SHAPES = new VoxelShape[]{
             or(BOTTOM, TOP, box(6, 8, 1, 10, 11, 5)), // North
             or(BOTTOM, TOP, box(11, 8, 1, 15, 11, 5)), // North-east
             or(BOTTOM, TOP, box(11, 8, 6, 15, 11, 10)), // East
@@ -48,6 +51,53 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
             or(BOTTOM, TOP, box(1, 8, 1, 5, 11, 5)), // North-west
     };
 
+    public static final VoxelShape DOWN_SHAPE = Shapes.or(
+            box(0, 0, 0, 16, 8, 16), // bottom
+            box(2, 8, 2, 14, 10, 14) // top
+    );
+    public static final VoxelShape UP_SHAPE = Shapes.or(
+            box(0, 8, 0, 16, 16, 16), // bottom
+            box(2, 6, 2, 14, 8, 14) // top
+    );
+    public static final VoxelShape SIDE_STATE = Shapes.or(
+            box(0, 0, 0, 16, 16, 8), // bottom
+            box(2, 2, 8, 14, 14, 10) // top
+    );
+    public static final HashMap<Direction, VoxelShape[]> SHAPES2 = createShape();
+
+
+    public static HashMap<Direction, VoxelShape[]> createShape() {
+        var map = new HashMap<Direction, VoxelShape[]>();
+        for (Direction dir : Direction.values()) {
+            var array = new VoxelShape[8];
+            for (int i = 0; i < DIRECTION.getPossibleValues().size(); i++) {
+                array[i] = switch (dir) {
+                    case UP -> SHAPES[i];
+                    case DOWN -> UP_SHAPE;
+                    default -> rotate(SIDE_STATE, dir.get2DDataValue());
+                };
+            }
+            map.put(dir, array);
+        }
+        return map;
+    }
+
+    private static VoxelShape rotate(VoxelShape state, int times) {
+        VoxelShape[] shapes = {state, Shapes.empty()};
+
+        for (int i = 0; i < times; i++) {
+            shapes[0].forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) ->
+                    shapes[1] = Shapes.or(shapes[1], Shapes.box(
+                            1 - maxZ, minY, minX,
+                            1 - minZ, maxY, maxX
+                    ))
+            );
+            shapes[0] = shapes[1];
+            shapes[1] = Shapes.empty();
+        }
+        return shapes[0];
+    }
+
     public BouncePadBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(DIRECTION, 0).setValue(WATERLOGGED, false).setValue(FACING, Direction.SOUTH));
@@ -55,7 +105,7 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        return SHAPES[state.getValue(DIRECTION)];
+        return SHAPES2.get(state.getValue(FACING))[state.getValue(DIRECTION)];
     }
 
     @Override
