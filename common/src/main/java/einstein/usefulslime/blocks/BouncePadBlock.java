@@ -2,6 +2,7 @@ package einstein.usefulslime.blocks;
 
 import einstein.usefulslime.UsefulSlime;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -25,26 +27,29 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import static net.minecraft.world.phys.shapes.Shapes.or;
+
 public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
 
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final IntegerProperty DIRECTION = IntegerProperty.create("direction", 0, 7);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    protected static final VoxelShape BOTTOM = Block.box(0, 0, 0, 16, 8, 16);
-    protected static final VoxelShape TOP = Block.box(2, 8, 2, 14, 10, 14);
+    protected static final VoxelShape BOTTOM = box(0, 0, 0, 16, 8, 16);
+    protected static final VoxelShape TOP = box(2, 8, 2, 14, 10, 14);
     protected static final VoxelShape[] SHAPES = new VoxelShape[] {
-            Shapes.or(BOTTOM, TOP, Block.box(6, 8, 1, 10, 11, 5)), // North
-            Shapes.or(BOTTOM, TOP, Block.box(11, 8, 1, 15, 11, 5)), // North-east
-            Shapes.or(BOTTOM, TOP, Block.box(11, 8, 6, 15, 11, 10)), // East
-            Shapes.or(BOTTOM, TOP, Block.box(11, 8, 11, 15, 11, 15)), // South-east
-            Shapes.or(BOTTOM, TOP, Block.box(6, 8, 11, 10, 11, 15)), // South
-            Shapes.or(BOTTOM, TOP, Block.box(1, 8, 11, 5, 11, 15)), // South-west
-            Shapes.or(BOTTOM, TOP, Block.box(1, 8, 6, 5, 11, 10)), // West
-            Shapes.or(BOTTOM, TOP, Block.box(1, 8, 1, 5, 11, 5)), // North-west
+            or(BOTTOM, TOP, box(6, 8, 1, 10, 11, 5)), // North
+            or(BOTTOM, TOP, box(11, 8, 1, 15, 11, 5)), // North-east
+            or(BOTTOM, TOP, box(11, 8, 6, 15, 11, 10)), // East
+            or(BOTTOM, TOP, box(11, 8, 11, 15, 11, 15)), // South-east
+            or(BOTTOM, TOP, box(6, 8, 11, 10, 11, 15)), // South
+            or(BOTTOM, TOP, box(1, 8, 11, 5, 11, 15)), // South-west
+            or(BOTTOM, TOP, box(1, 8, 6, 5, 11, 10)), // West
+            or(BOTTOM, TOP, box(1, 8, 1, 5, 11, 5)), // North-west
     };
 
     public BouncePadBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(DIRECTION, 0).setValue(WATERLOGGED, Boolean.FALSE));
+        registerDefaultState(stateDefinition.any().setValue(DIRECTION, 0).setValue(WATERLOGGED, false).setValue(FACING, Direction.DOWN));
     }
 
     @Override
@@ -60,7 +65,11 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(DIRECTION, Mth.floor(((180 + context.getRotation()) * 8 / 360) + 0.5F) & 7);
+        Direction direction = context.getClickedFace().getOpposite();
+        BlockState newState = defaultBlockState().setValue(FACING, direction);
+        float r = direction.getAxis().isVertical() ? context.getRotation() : (context.getPlayer() != null ? context.getPlayer().getXRot() : 0);
+        newState = newState.setValue(DIRECTION, Mth.floor(((180 + r) * 8 / 360) + 0.5F) & 7);
+        return newState;
     }
 
     @Override
@@ -70,7 +79,7 @@ public class BouncePadBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(DIRECTION, WATERLOGGED);
+        builder.add(DIRECTION, WATERLOGGED, FACING);
     }
 
     @Override
