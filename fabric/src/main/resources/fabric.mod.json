@@ -21,6 +21,9 @@
     ],
     "client": [
       "einstein.usefulslime.UsefulSlimeFabric"
+    ],
+    "fabric-datagen": [
+      "einstein.usefulslime.UsefulSlimeData"
     ]
   },
   "mixins": [

@@ -41,3 +41,15 @@ loom {
         }
     }
 }
+
+
+sourceSets.main.resources.srcDir '../common/src/main/generated'
+
+fabricApi {
+    configureDataGeneration {
+        client = true
+//        addToResources = true
+        outputDirectory = project(":common").file("src/main/generated")
+        modId = mod_id
+    }
+}

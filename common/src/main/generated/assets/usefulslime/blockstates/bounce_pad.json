@@ -1,0 +1,216 @@
+{
+  "variants": {
+    "direction=0,facing=down": {
+      "model": "usefulslime:block/bounce_pad",
+      "x": 180,
+      "y": 180
+    },
+    "direction=0,facing=east": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "y": 180
+    },
+    "direction=0,facing=north": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "y": 90
+    },
+    "direction=0,facing=south": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "y": 270
+    },
+    "direction=0,facing=up": {
+      "model": "usefulslime:block/bounce_pad"
+    },
+    "direction=0,facing=west": {
+      "model": "usefulslime:block/bounce_pad_vertical"
+    },
+    "direction=1,facing=down": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "x": 180,
+      "y": 270
+    },
+    "direction=1,facing=east": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "y": 180
+    },
+    "direction=1,facing=north": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "y": 90
+    },
+    "direction=1,facing=south": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "y": 270
+    },
+    "direction=1,facing=up": {
+      "model": "usefulslime:block/bounce_pad_corner"
+    },
+    "direction=1,facing=west": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical"
+    },
+    "direction=2,facing=down": {
+      "model": "usefulslime:block/bounce_pad",
+      "x": 180,
+      "y": 270
+    },
+    "direction=2,facing=east": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 270,
+      "y": 180
+    },
+    "direction=2,facing=north": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 270,
+      "y": 90
+    },
+    "direction=2,facing=south": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 270,
+      "y": 270
+    },
+    "direction=2,facing=up": {
+      "model": "usefulslime:block/bounce_pad",
+      "y": 90
+    },
+    "direction=2,facing=west": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 270
+    },
+    "direction=3,facing=down": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "x": 180
+    },
+    "direction=3,facing=east": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 270,
+      "y": 180
+    },
+    "direction=3,facing=north": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 270,
+      "y": 90
+    },
+    "direction=3,facing=south": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 270,
+      "y": 270
+    },
+    "direction=3,facing=up": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "y": 90
+    },
+    "direction=3,facing=west": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 270
+    },
+    "direction=4,facing=down": {
+      "model": "usefulslime:block/bounce_pad",
+      "x": 180
+    },
+    "direction=4,facing=east": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 180,
+      "y": 180
+    },
+    "direction=4,facing=north": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 180,
+      "y": 90
+    },
+    "direction=4,facing=south": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 180,
+      "y": 270
+    },
+    "direction=4,facing=up": {
+      "model": "usefulslime:block/bounce_pad",
+      "y": 180
+    },
+    "direction=4,facing=west": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 180
+    },
+    "direction=5,facing=down": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "x": 180,
+      "y": 90
+    },
+    "direction=5,facing=east": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 180,
+      "y": 180
+    },
+    "direction=5,facing=north": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 180,
+      "y": 90
+    },
+    "direction=5,facing=south": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 180,
+      "y": 270
+    },
+    "direction=5,facing=up": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "y": 180
+    },
+    "direction=5,facing=west": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 180
+    },
+    "direction=6,facing=down": {
+      "model": "usefulslime:block/bounce_pad",
+      "x": 180,
+      "y": 90
+    },
+    "direction=6,facing=east": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 90,
+      "y": 180
+    },
+    "direction=6,facing=north": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 90,
+      "y": 90
+    },
+    "direction=6,facing=south": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 90,
+      "y": 270
+    },
+    "direction=6,facing=up": {
+      "model": "usefulslime:block/bounce_pad",
+      "y": 270
+    },
+    "direction=6,facing=west": {
+      "model": "usefulslime:block/bounce_pad_vertical",
+      "x": 90
+    },
+    "direction=7,facing=down": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "x": 180,
+      "y": 180
+    },
+    "direction=7,facing=east": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 90,
+      "y": 180
+    },
+    "direction=7,facing=north": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 90,
+      "y": 90
+    },
+    "direction=7,facing=south": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 90,
+      "y": 270
+    },
+    "direction=7,facing=up": {
+      "model": "usefulslime:block/bounce_pad_corner",
+      "y": 270
+    },
+    "direction=7,facing=west": {
+      "model": "usefulslime:block/bounce_pad_corner_vertical",
+      "x": 90
+    }
+  }
+}

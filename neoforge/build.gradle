@@ -50,7 +50,7 @@ neoForge {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources.srcDir '../common/src/main/generated'
 
 dependencies {
     implementation("me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge")
