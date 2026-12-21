@@ -2,18 +2,21 @@ package einstein.usefulslime.init;
 
 import einstein.usefulslime.UsefulSlime;
 import einstein.usefulslime.items.SlimeArmor;
+import einstein.usefulslime.items.SlimeBucketItem;
 import einstein.usefulslime.items.SlimeSlingItem;
-import einstein.usefulslime.platform.Services;
 import me.fzzyhmstrs.fzzy_config.api.ConfigApiJava;
 import me.fzzyhmstrs.fzzy_config.util.platform.Registrar;
 import me.fzzyhmstrs.fzzy_config.util.platform.RegistrySupplier;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.function.Supplier;
 
@@ -29,6 +32,7 @@ public class ModItems {
     public static final Supplier<Item> SLIME_CHESTPLATE = register("slime_chestplate", () -> new SlimeArmor(new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(10)), ArmorItem.Type.CHESTPLATE));
     public static final Supplier<Item> SLIME_HELMET = register("slime_helmet", () -> new SlimeArmor(new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(10)), ArmorItem.Type.HELMET));
     public static final Supplier<Item> JELLO = register("jello", () -> new Item(new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).effect(new MobEffectInstance(MobEffects.JUMP, 600, 2), 1).build())));
+    public static final Supplier<Item> SLIME_BUCKET = register("slime_bucket", () -> new SlimeBucketItem(EntityType.SLIME, Fluids.EMPTY, SoundEvents.BUCKET_EMPTY_TADPOLE, new Item.Properties().stacksTo(1)));
 
     public static void init() {
         ITEMS.init();

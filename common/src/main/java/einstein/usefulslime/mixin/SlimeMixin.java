@@ -1,0 +1,94 @@
+package einstein.usefulslime.mixin;
+
+import einstein.usefulslime.init.ModItems;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@SuppressWarnings("deprecation")
+@Mixin(Slime.class)
+public abstract class SlimeMixin extends Mob implements Bucketable {
+
+    @Shadow
+    public abstract int getSize();
+
+    @Shadow
+    public abstract void setSize(int size, boolean resetHealth);
+
+    @Shadow
+    public abstract boolean isTiny();
+
+    protected SlimeMixin(EntityType<? extends Mob> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(Items.BUCKET) && isAlive() && isTiny()) {
+            playSound(getPickupSound(), 1, 1);
+            ItemStack bucketStack = getBucketItemStack();
+            saveToBucketTag(bucketStack);
+            player.setItemInHand(hand, ItemUtils.createFilledResult(player.getItemInHand(hand), player, bucketStack, false));
+            boolean isClientSide = level().isClientSide;
+
+            if (!isClientSide) {
+                CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer) player, bucketStack);
+            }
+
+            discard();
+            return InteractionResult.sidedSuccess(isClientSide);
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    public void saveToBucketTag(ItemStack stack) {
+        Bucketable.saveDefaultDataToBucketTag(this, stack);
+        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, tag ->
+                tag.putInt("size", getSize())
+        );
+    }
+
+    @Override
+    public void loadFromBucketTag(CompoundTag tag) {
+        Bucketable.loadDefaultDataFromBucketTag(this, tag);
+        setSize(tag.getInt("size"), false);
+    }
+
+    @Override
+    public ItemStack getBucketItemStack() {
+        return new ItemStack(ModItems.SLIME_BUCKET.get());
+    }
+
+    @Override
+    public SoundEvent getPickupSound() {
+        return SoundEvents.BUCKET_FILL_TADPOLE;
+    }
+
+    @Override
+    public boolean fromBucket() {
+        return false;
+    }
+
+    @Override
+    public void setFromBucket(boolean fromBucket) {
+    }
+}

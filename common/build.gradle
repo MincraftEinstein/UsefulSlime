@@ -6,6 +6,8 @@ plugins {
 neoForge {
     neoFormVersion = neo_form_version
 
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+
     parchment {
         minecraftVersion = parchment_minecraft_version
         mappingsVersion = parchment_version
@@ -13,11 +15,11 @@ neoForge {
 }
 
 dependencies {
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
-    compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
-    annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+    compileOnly "org.spongepowered:mixin:0.8.5"
+    compileOnly "io.github.llamalad7:mixinextras-common:0.5.5"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:0.5.5"
 
-    compileOnly group: 'me.fzzyhmstrs', name: 'fzzy_config', version: "${fzzy_config_version}+neoforge"
+    compileOnly "me.fzzyhmstrs:fzzy_config:$fzzy_config_version+neoforge"
 }
 
 configurations {

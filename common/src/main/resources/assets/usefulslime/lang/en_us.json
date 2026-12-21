@@ -7,6 +7,7 @@
   "item.usefulslime.slime_chestplate": "Slime Chestplate",
   "item.usefulslime.slime_helmet": "Slime Helmet",
   "item.usefulslime.jello": "Jello",
+  "item.usefulslime.slime_bucket": "Bucket of Slime",
   "config.usefulslime": "Useful Slime Config",
   "config.usefulslime.hangClimbingDamagesSlimeHelmet": "Hang Climbing Damages Slime Helmet",
   "config.usefulslime.hangClimbingDamagesSlimeHelmet.desc": "Should the Slime Helmet be damaged by climbing on the ceiling",

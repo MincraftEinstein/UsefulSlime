@@ -1,0 +1,3 @@
+accessWidener v2 named
+
+extendable method net/minecraft/world/item/MobBucketItem spawn (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/BlockPos;)V
