@@ -43,8 +43,17 @@ public abstract class SlimeMixin extends Mob implements Bucketable {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(Items.BUCKET) && isAlive() && isTiny()) {
-            playSound(getPickupSound(), 1, 1);
+            EntityType<?> type = getType();
+            if (type != EntityType.SLIME && type != EntityType.MAGMA_CUBE) {
+                return InteractionResult.PASS;
+            }
+
             ItemStack bucketStack = getBucketItemStack();
+            if (bucketStack.isEmpty()) {
+                return InteractionResult.PASS;
+            }
+
+            playSound(getPickupSound(), 1, 1);
             saveToBucketTag(bucketStack);
             player.setItemInHand(hand, ItemUtils.createFilledResult(player.getItemInHand(hand), player, bucketStack, false));
             boolean isClientSide = level().isClientSide;
@@ -75,7 +84,14 @@ public abstract class SlimeMixin extends Mob implements Bucketable {
 
     @Override
     public ItemStack getBucketItemStack() {
-        return new ItemStack(ModItems.SLIME_BUCKET.get());
+        EntityType<?> type = getType();
+        if (type == EntityType.SLIME) {
+            return new ItemStack(ModItems.SLIME_BUCKET.get());
+        }
+        else if (type == EntityType.MAGMA_CUBE) {
+            return new ItemStack(ModItems.MAGMA_CUBE_BUCKET.get());
+        }
+        return ItemStack.EMPTY;
     }
 
     @Override

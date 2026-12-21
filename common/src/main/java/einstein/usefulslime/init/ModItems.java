@@ -33,6 +33,7 @@ public class ModItems {
     public static final Supplier<Item> SLIME_HELMET = register("slime_helmet", () -> new SlimeArmor(new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(10)), ArmorItem.Type.HELMET));
     public static final Supplier<Item> JELLO = register("jello", () -> new Item(new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).effect(new MobEffectInstance(MobEffects.JUMP, 600, 2), 1).build())));
     public static final Supplier<Item> SLIME_BUCKET = register("slime_bucket", () -> new SlimeBucketItem(EntityType.SLIME, Fluids.EMPTY, SoundEvents.BUCKET_EMPTY_TADPOLE, new Item.Properties().stacksTo(1)));
+    public static final Supplier<Item> MAGMA_CUBE_BUCKET = register("magma_cube_bucket", () -> new SlimeBucketItem(EntityType.MAGMA_CUBE, Fluids.EMPTY, SoundEvents.BUCKET_EMPTY_TADPOLE, new Item.Properties().stacksTo(1)));
 
     public static void init() {
         ITEMS.init();
