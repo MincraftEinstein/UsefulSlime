@@ -4,14 +4,19 @@ import einstein.usefulslime.init.ModItems;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -106,5 +111,29 @@ public abstract class SlimeMixin extends Mob implements Bucketable {
 
     @Override
     public void setFromBucket(boolean fromBucket) {
+    }
+
+    @Override
+    public void thunderHit(ServerLevel level, LightningBolt lightning) {
+        if (getType() == EntityType.SLIME && level.getDifficulty() != Difficulty.PEACEFUL) {
+            MagmaCube magmaCube = EntityType.MAGMA_CUBE.create(level);
+            if (magmaCube != null) {
+                magmaCube.moveTo(getX(), getY(), getZ(), getXRot(), getYRot());
+                magmaCube.finalizeSpawn(level, level.getCurrentDifficultyAt(magmaCube.blockPosition()), MobSpawnType.CONVERSION, null);
+                magmaCube.setNoAi(isNoAi());
+                magmaCube.setSize(getSize(), true);
+
+                if (hasCustomName()) {
+                    magmaCube.setCustomName(getCustomName());
+                    magmaCube.setCustomNameVisible(isCustomNameVisible());
+                }
+
+                magmaCube.setPersistenceRequired();
+                level.addFreshEntity(magmaCube);
+                discard();
+                return;
+            }
+        }
+        super.thunderHit(level, lightning);
     }
 }
