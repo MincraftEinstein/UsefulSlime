@@ -4,9 +4,9 @@ plugins {
 }
 
 repositories {
-    maven {
-        url = "https://maven.terraformersmc.com/releases/"
-    }
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven { url = "https://teamvoided.org/releases" } // For CW
+    maven { url = "https://teamvoided.org/snapshots" } // For CW
 }
 
 dependencies {
@@ -19,6 +19,8 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
     modImplementation("com.terraformersmc:modmenu:${modmenu_version}")
     modImplementation("me.fzzyhmstrs:fzzy_config:${fzzy_config_version}")
+    // Creative works :)
+//    modImplementation("org.teamvoided:creative_works:0.7.0+1.21.1")
 }
 
 loom {
@@ -43,7 +45,7 @@ loom {
 }
 
 
-sourceSets.main.resources.srcDir '../common/src/main/generated'
+sourceSets.main.resources.srcDir project(":common").file("src/main/generated")
 
 fabricApi {
     configureDataGeneration {
